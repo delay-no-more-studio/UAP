@@ -1,0 +1,48 @@
+name: Publish Windows installer
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency:
+  group: release-${{ github.ref }}
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - run: pnpm install --frozen-lockfile
+      - name: Check release version
+        shell: pwsh
+        run: |
+          $app = Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
+          if ($env:GITHUB_REF_NAME -ne "v$($app.version)") {
+            throw "Git tag must match the desktop version."
+          }
+      - name: Build and test the installer
+        shell: pwsh
+        run: ./scripts/package-windows.ps1
+      - name: Publish the GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view $env:GITHUB_REF_NAME --json tagName *> $null
+          if ($LASTEXITCODE -eq 0) { Write-Output 'Release already exists.'; exit 0 }
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $folder = "release/UAP-$version-windows-x64"
+          $assets = Get-ChildItem $folder -File | Select-Object -ExpandProperty FullName
+          gh release create $env:GITHUB_REF_NAME @assets --verify-tag --prerelease --title "UAP $version – Windows Preview" --notes-file docs/release.md
+          if ($LASTEXITCODE -ne 0) { throw "GitHub Release publishing failed." }

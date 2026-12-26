@@ -1,0 +1,13 @@
+node_modules/
+dist/
+target/
+*.tsbuildinfo
+.superpowers/
+.DS_Store
+src-tauri/gen/
+src-tauri/windows/.prerequisites/
+.pnpm-store/
+release/
+__pycache__/
+*.blend[0-9]
+blender_release/*.blend
