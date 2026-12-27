@@ -32,7 +32,8 @@
     "targets": [
       "nsis"
     ],
-    "shortDescription": "MSFS 2024 airport jetway replacement",
+    "shortDescription": "Open-source jetway replacement for MSFS 2024",
+    "longDescription": "Open-source jetway replacement for MSFS 2024, built to bring more realistic boarding bridges to AI-generated airport scenery.",
     "category": "DeveloperTool",
     "windows": {
       "nsis": {

@@ -1,5 +1,6 @@
 {
   "name": "uap",
+  "description": "Open-source jetway replacement for MSFS 2024, built to bring more realistic boarding bridges to AI-generated airport scenery.",
   "private": true,
   "version": "0.4.3",
   "license": "Apache-2.0",

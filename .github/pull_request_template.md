@@ -1,5 +1,7 @@
 ## What changes and why · 改动及原因
 
+For a jetway change, identify the airport model and the replacement design. Note whether the change applies across airports or to one example.
+
 ## Reproduce and verify · 复现与验证
 
 List the commands or simulator checks you ran and any remaining gaps.

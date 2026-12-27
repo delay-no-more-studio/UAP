@@ -1,4 +1,6 @@
-# Windows 运行与构建指南
+# UAP · Windows 运行与构建指南
+
+UAP 帮助 AI 辅助制作和手工制作地景的开发者，为机场已有机位替换更真实的廊桥。使用内置示例即可试用。若有自己的设计，请先阅读[自制廊桥接入指南](jetways.md)。
 
 正式目标是 **Windows 11 x64**。在 [GitHub Releases](https://github.com/delay-no-more-studio/UAP/releases) 下载预览版安装程序。
 
@@ -60,7 +62,7 @@ src-tauri\target\x86_64-pc-windows-msvc\release\bundle\nsis\
 
 安装包按当前 Windows 用户安装，内置官方 WebView2、.NET 8 Desktop Runtime x64 和 Visual C++ x64 运行库的离线安装器。运行库安装器在构建时从微软下载并校验，系统级安装可能需要管理员权限。项目当前未配置发布签名，构建脚本会在交付目录同时生成 SHA-256 校验清单。
 
-## 生成和验证 T3 模型
+## 验证内置廊桥示例
 
 可直接对发行文件运行下列检查。请根据实际安装路径调整环境变量，目标机场需由开发者本地提供。仅检查 Blender 追加与动画时可使用 [贡献指南](../CONTRIBUTING.md) 中的独立命令，无需安装机场。
 
@@ -89,7 +91,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1 
 
 ## 当前功能与限制
 
-- 支持使用本机 Blender 转换 J19 同源 `.blend`，也可导入已准备的 SimObject 目录。
+- 可按机场和廊桥型号选择本机可读取的目标。共用同一 SimObject 标题的机位都可能受到影响。
+- 自制 `.blend` 可预览几何。用作活动廊桥时，需要提供与骨架匹配的 `jetway.xml` 并通过模型校验。通用导出器当前创建一档 LOD。内置示例使用专用适配器并保留六档 LOD。
 - 完整 SimObject 目录可进行静态检查，glTF/GLB 可预览。
 - 桌面版自动检测 Blender、MSFS Packages、SDK 和 SDK 安装所需的 .NET 8 Desktop Runtime x64。设置里提供 Blender 和 .NET 官方下载。点击“下载并安装微软 SDK Core”后，UAP 读取微软发布目录，下载完整 ZIP，验证 MSI 签名并启动微软安装界面。如果使用不同的游戏版本，可通过游戏开发者模式的 Help → SDK Installer 取得对应的 SDK。
 - 一键替换会将经过校验的安装包写入 Community2024 或 Community。同目标旧包移到 `UAP-Backups`。原机场 XML 工作流在高级工作区。

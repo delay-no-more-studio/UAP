@@ -1,5 +1,6 @@
 [package]
 name = "uap-desktop"
+description = "Open-source jetway replacement for MSFS 2024, built to bring more realistic boarding bridges to AI-generated airport scenery."
 version = "0.4.3"
 edition = "2021"
 default-run = "uap"

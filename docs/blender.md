@@ -1,4 +1,6 @@
-# T3 廊桥接入指南 · UAP 0.4.3
+# UAP 模型示例 · 将 T3 廊桥接入你的地景
+
+UAP 的目标是让 AI 开发的地景拥有更真实的廊桥，也支持手工制作的机场。这里用一座三节玻璃廊桥演示如何复用建模、骨架和动画。想让其他型号适配自己的机场，可先看[自制廊桥接入指南](jetways.md)。
 
 [下载 UAP-T3.blend](https://github.com/delay-no-more-studio/UAP/releases/download/v0.4.3/UAP-T3.blend) 或直接打开仓库内的 `assets/blender/UAP-T3.blend`。公开版保留模型几何、动画和转换源场景，清理了原工程路径。基于 Blender 5.2.2 LTS 制作，贴图已经打包。首次打开时可关闭自动运行脚本。
 
@@ -23,7 +25,7 @@
 
 - UAP 自动转换读取 **UAP Source** 场景，按目标机场的原始控制点重新生成桥体。请另存副本，再改该场景的原始几何，保留名称。预览集合的手动调整只影响 Blender 接入。需要在每次导出时保留的桥头改动，见 `src-tauri/resources/jetway_t3.py` 和 `jetway_canopy.py`。
 - 完成一次转换后，取任务目录中的 `prepared/SimObject` 作为机场集成起点。保留 `sim.cfg`、`model` 和 `texture` 的相对目录。模型 XML 包含三条 IK 链、各节点限制、六个罩体行为、轮组和门控。直接从播放场景导出通用 glTF 不包含这些 MSFS 配置。
-- 继续编辑已适配模型时，保留 `prepared/universal_aerobridge_uap.blend` 旁的 `SimObject` 和 `conversion-report.json`。换机场请重新选择独立的 `UAP-T3.blend`。请为重复使用的机位检查停放净空及机模舱门定义。
+- 继续编辑已适配模型时，保留 `prepared/universal_aerobridge_uap.blend` 旁的 `SimObject` 和 `conversion-report.json`。使用此示例更换目标机场时，请重新选择独立的 `UAP-T3.blend`。请为重复使用的机位检查停放净空及机模舱门定义。
 
 ![桥头遮罩展开和踏板近景](images/t3-canopy.png)
 
